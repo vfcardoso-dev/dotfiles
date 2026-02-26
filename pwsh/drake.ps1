@@ -1,13 +1,13 @@
 # drake.ps1
 
 # Rodar Ngrok apontando para Drake local
-function Invoke-NgrokDrake { D:\Tools\ngrok\ngrok.exe http http://localhost:2500 --host-header="rewrite" }
+function Invoke-NgrokDrake { ngrok http http://localhost:2500 --host-header="rewrite" }
 
 # Rodar Ngrok apontando para azure storage local
-function Invoke-NgrokStorage { D:\Tools\ngrok\ngrok.exe http "https://127.0.0.1:10000" --host-header="rewrite" }
+function Invoke-NgrokStorage { ngrok http "https://127.0.0.1:10000" --host-header="rewrite" }
 
 # Rodar Ngrok usando arquivo de configuração em %USERPROFILE%/.ngrok2/ngrok.yml
-function Invoke-NgrokStartAll { D:\Tools\ngrok\ngrok.exe start --all }
+function Invoke-NgrokStartAll { ngrok start --all }
 
 # Clear All: Redis and Messages
 function Invoke-ClearAll { kli clear redis && kli clear messages _drake_ Ok }
@@ -19,16 +19,16 @@ function Invoke-NewDbScript {
 }
 
 # Apply patches nos bancos master e associados do drake local (RC)
-function Invoke-PatchMaster { cmd /c 'kli db patch drake_master 1' }
+function Invoke-PatchMaster { cmd /c 'kli db patch "^rc_drake_.+|^drake_.+" 2' }
 
 # Apply patches nos bancos master e associados do drake local (HF)
-function Invoke-PatchHfMaster { cmd /c 'kli db patch drake_master 2' }
+function Invoke-PatchHfMaster { cmd /c 'kli db patch "^hf_drake_.+|^drake_.+" 1' }
 
 # Apply patches nos bancos testes do drake local (RC)
-function Invoke-PatchTest { cmd /c 'kli db patch drake_testes 1' }
+function Invoke-PatchTest { cmd /c 'kli db patch drake_testes 2' }
 
 # Apply patches nos bancos testes do drake local (HF)
-function Invoke-PatchHfTest { cmd /c 'kli db patch drake_testes 2' }
+function Invoke-PatchHfTest { cmd /c 'kli db patch drake_testes 1' }
 
 # Traduzir com kli
 function Invoke-TranslateAdd { 

@@ -4,13 +4,13 @@
 function Invoke-NgrokDrake { ngrok http http://localhost:2500 --host-header="rewrite" }
 
 # Rodar Ngrok apontando para azure storage local
-function Invoke-NgrokStorage { ngrok http "https://127.0.0.1:10000" --host-header="rewrite" }
+function Invoke-NgrokStorage { ngrok http "http://127.0.0.1:10000" --host-header="rewrite" }
 
-# Rodar Ngrok usando arquivo de configuração em %USERPROFILE%/.ngrok2/ngrok.yml
+# Rodar Ngrok usando arquivo de configuração em %USERPROFILE%\AppData\Local\ngrok\ngrok.yml
 function Invoke-NgrokStartAll { ngrok start --all }
 
 # Clear All: Redis and Messages
-function Invoke-ClearAll { kli clear redis && kli clear messages _drake_ Ok }
+function Invoke-ClearAll { kli clear redis && cmd /c 'kli clear messages "^drake_.+|^hf_drake_.+" Ok' }
 
 # Recuperar nova chave de script
 function Invoke-NewDbScript { 

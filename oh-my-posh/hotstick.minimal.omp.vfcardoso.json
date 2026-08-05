@@ -17,10 +17,16 @@
           "properties": {
             "style": "mixed"
           },
+          "options": {
+            "folder_separator_icon": "/",
+            "home_icon": "~",
+            "max_depth": 2,
+            "style": "letter"
+          },
           "style": "diamond",
           "leading_diamond": "\ue0b6",
           "trailing_diamond": "\ue0b0",
-          "template": " {{ .Path }} ",
+          "template": "{{ .Path }} ",
           "foreground": "black",
           "background": "lightBlue",
           "type": "path"

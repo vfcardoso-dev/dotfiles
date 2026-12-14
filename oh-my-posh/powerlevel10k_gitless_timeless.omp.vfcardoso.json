@@ -3,20 +3,6 @@
   "version": 4,
   "blocks": [
     {
-      "type": "rprompt",
-      "segments": [
-        {
-          "foreground": "#00C5C7",
-          "style": "plain",
-          "template": " {{ .CurrentDate | date .Format }} ",
-          "type": "time",
-          "options": {
-            "time_format": "15:04:05"
-          }
-        }
-      ]
-    },
-    {
       "alignment": "left",
       "type": "prompt",
       "segments": [

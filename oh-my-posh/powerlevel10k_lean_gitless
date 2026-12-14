@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "blocks": [
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "foreground": "#00C5C7",
+          "style": "plain",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "type": "time",
+          "options": {
+            "time_format": "15:04:05"
+          }
+        }
+      ]
+    },
+    {
+      "alignment": "left",
+      "type": "prompt",
+      "segments": [
+        {
+          "foreground": "#77E4F7",
+          "style": "plain",
+          "template": "{{ .Path }} ",
+          "type": "path",
+          "options": {
+            "style": "full"
+          }
+        },
+        {
+          "foreground": "#43D426",
+          "style": "plain",
+          "template": "❯ ",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
